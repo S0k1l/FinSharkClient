@@ -1,19 +1,20 @@
-import { log } from "console";
-import React, { JSX, useState } from "react";
+import React, { ChangeEvent, JSX, SyntheticEvent } from "react";
 
-interface Props {}
+interface Props {
+  onClick: (e: SyntheticEvent) => void;
+  search: string | undefined;
+  handleChange: (e: ChangeEvent<HTMLInputElement>) => void;
+}
 
-const Search: React.FC<Props> = (props: Props): JSX.Element => {
-  const [search, setSearch] = useState<string>("");
-
-  const onClick = (e: any) => {
-    setSearch(e.target.value);
-    console.log(e);
-  };
-
+const Search: React.FC<Props> = ({
+  onClick,
+  search,
+  handleChange,
+}: Props): JSX.Element => {
   return (
     <div>
-      <input value={search} onChange={(e) => onClick(e)} />
+      <input value={search} onChange={(e) => handleChange(e)} />
+      <button onClick={(e) => onClick(e)}></button>
     </div>
   );
 };
