@@ -1,8 +1,17 @@
 import React from "react";
 import Table from "../../Components/Table/Table";
 import RatioList from "../../Components/RatioList";
+import { testIncomeStatementData } from "../../Components/Table/testData";
 
 interface Props {}
+
+const tableConfig = [
+  {
+    label: "Market Cap",
+    render: (company: any) => company.marketCapTTM,
+    subTitle: "Total value of all a company's shares of stock",
+  },
+];
 
 const DesignPage = (props: Props) => {
   return (
@@ -12,8 +21,8 @@ const DesignPage = (props: Props) => {
         This is FinShark's design page. This is where we will house various
         design aspects of the app
       </h2>
-      <RatioList />
-      <Table />
+      <RatioList data={testIncomeStatementData} config={tableConfig} />
+      <Table data={testIncomeStatementData} config={tableConfig} />
     </>
   );
 };
